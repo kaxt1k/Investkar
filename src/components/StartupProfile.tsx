@@ -18,6 +18,8 @@ export const StartupProfile: React.FC<StartupProfileProps> = ({ startup, onClose
     setMediaError(prev => ({ ...prev, [index]: true }));
   };
 
+  if (!startup) return null;
+
   const media = startup.mediaGallery || [];
 
   return (

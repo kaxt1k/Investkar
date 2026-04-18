@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, DollarSign, BarChart3, Rocket, MessageSquare, User, Bookmark, Eye, ThumbsUp, Users } from 'lucide-react';
 import { Startup } from '../types';
+import { useAuth } from '../contexts/AuthContext';
 import { formatCurrency, cn } from '../lib/utils';
 
 interface PitchCardProps {
@@ -14,6 +15,7 @@ interface PitchCardProps {
 }
 
 export const PitchCard: React.FC<PitchCardProps> = ({ startup, className, isSaved, onToggleSave, onViewProfile, isVentureOfMonth }) => {
+  const { user } = useAuth();
   const handleUpvote = async (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
@@ -31,7 +33,7 @@ export const PitchCard: React.FC<PitchCardProps> = ({ startup, className, isSave
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           startupId: startup.id,
-          investorId: 'demo_investor_id', // Simulated
+          investorId: user?.uid || 'anonymous',
           founderId: startup.founderId,
         }),
       });

@@ -12,9 +12,12 @@ import {
   Bookmark,
   DollarSign,
   Shield,
-  PlusCircle
+  PlusCircle,
+  LogIn
 } from 'lucide-react';
 import { Startup, UserRole } from './types';
+import { useAuth } from './contexts/AuthContext';
+import { AuthModal } from './components/AuthModal';
 import { PitchCard } from './components/PitchCard';
 import { SearchBar } from './components/SearchBar';
 import { PitchForm } from './components/PitchForm';
@@ -26,23 +29,34 @@ import { InvestorPulse } from './components/InvestorPulse';
 import { cn } from './lib/utils';
 
 export default function App() {
+  const { user, userProfile, signOut, loading: authLoading } = useAuth();
   const [startups, setStartups] = useState<Startup[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [view, setView] = useState<'DISCOVER' | 'DASHBOARD' | 'FOUNDER_DASHBOARD' | 'DEAL_ROOM' | 'PITCH_PULSE'>('DISCOVER');
-  const [userRole, setUserRole] = useState<UserRole>('INVESTOR');
   const [showPitchForm, setShowPitchForm] = useState(false);
   const [selectedStartupId, setSelectedStartupId] = useState<string | null>(null);
 
+  const userRole = userProfile?.role as UserRole | undefined;
+
   useEffect(() => {
+    if (userProfile) {
+      // Re-route to correct dashboard based on role if just logged in
+      if (userRole === 'FOUNDER') setView('FOUNDER_DASHBOARD');
+      else setView('DISCOVER');
+    }
+  }, [userProfile]);
+
+  useEffect(() => {
+    if (!userProfile) return;
     fetchStartups();
     fetchFavorites();
     
     const handleNavigateToDeals = () => setView('DEAL_ROOM');
     window.addEventListener('navigate-to-deals', handleNavigateToDeals);
     return () => window.removeEventListener('navigate-to-deals', handleNavigateToDeals);
-  }, [searchQuery]);
+  }, [searchQuery, userProfile]);
 
   const fetchStartups = async () => {
     try {
@@ -106,25 +120,6 @@ export default function App() {
           </span>
         </div>
 
-        {/* Role Switcher (For Demo purposes) */}
-        <div className="mb-8 p-3 bg-gray-50 rounded-xl border border-brand-border">
-          <p className="text-[10px] uppercase font-bold text-brand-text-muted mb-2 px-1">Active Persona</p>
-          <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-lg border border-brand-border">
-             <button 
-                onClick={() => { setUserRole('INVESTOR'); setView('DISCOVER'); }}
-                className={cn("text-[10px] font-bold py-1.5 rounded-md transition-all", userRole === 'INVESTOR' ? "bg-brand-primary text-white" : "text-brand-text-muted")}
-             >
-               INVESTOR
-             </button>
-             <button 
-                onClick={() => { setUserRole('FOUNDER'); setView('FOUNDER_DASHBOARD'); }}
-                className={cn("text-[10px] font-bold py-1.5 rounded-md transition-all", userRole === 'FOUNDER' ? "bg-brand-primary text-white" : "text-brand-text-muted")}
-             >
-               FOUNDER
-             </button>
-          </div>
-        </div>
-
         <nav className="flex-grow space-y-2">
           {userRole === 'INVESTOR' ? (
             <>
@@ -181,11 +176,17 @@ export default function App() {
           <div className="nav-item nav-item-inactive">
             <Settings className="w-4 h-4" /> Settings
           </div>
+          <div 
+            onClick={() => { signOut(); setView('DISCOVER'); }}
+            className="nav-item nav-item-inactive hover:text-red-500 hover:border-red-500/10 cursor-pointer"
+          >
+            <LogIn className="w-4 h-4 rotate-180" /> Sign Out
+          </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-grow flex flex-col overflow-y-auto">
+      <main className="flex-grow flex flex-col overflow-y-auto relative">
         <header className="px-10 py-6 border-b border-brand-border flex items-center justify-between bg-white/50 backdrop-blur-sm sticky top-0 z-10">
           <div className="flex-grow max-w-md">
             <SearchBar onSearch={setSearchQuery} />
@@ -206,13 +207,13 @@ export default function App() {
             <div className="flex items-center gap-3 pl-5 border-l border-brand-border">
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-bold text-brand-text-main leading-none">
-                  {userRole === 'FOUNDER' ? "Sarah Chen" : "Alex Sterling"}
+                  {user?.displayName || "InvestKaro User"}
                 </p>
                 <p className="text-[10px] uppercase font-bold text-brand-text-muted tracking-wider mt-1">{userRole}</p>
               </div>
               <div className="w-9 h-9 rounded-full bg-gray-100 border border-brand-border overflow-hidden">
                  <img 
-                    src={userRole === 'FOUNDER' ? "https://picsum.photos/seed/founder/100" : "https://picsum.photos/seed/investor/100"} 
+                    src={user?.photoURL || (userRole === 'FOUNDER' ? "https://picsum.photos/seed/founder/100" : "https://picsum.photos/seed/investor/100")} 
                     alt="profile" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -222,9 +223,13 @@ export default function App() {
           </div>
         </header>
 
-        <div className="px-10 py-10 max-w-7xl mx-auto w-full">
+        <div className="px-10 py-10 max-w-7xl mx-auto w-full flex-grow">
           <AnimatePresence mode="wait">
-            {view === 'DISCOVER' && (
+            {!userProfile && !authLoading ? (
+              <AuthModal />
+            ) : userProfile ? (
+              <>
+                {view === 'DISCOVER' && (
               <motion.div
                 key="discover"
                 initial={{ opacity: 0, y: 10 }}
@@ -233,8 +238,8 @@ export default function App() {
                 className="space-y-8"
               >
                 <StoryBar 
-                   userId={userRole === 'INVESTOR' ? 'demo_investor_id' : 'founder_1'} 
-                   userName={userRole === 'INVESTOR' ? 'Sterling V.' : 'Sarah J.'}
+                   userId={user?.uid || ''} 
+                   userName={user?.displayName || 'User'}
                    userRole={userRole} 
                 />
 
@@ -423,8 +428,8 @@ export default function App() {
                 exit={{ opacity: 0, y: -10 }}
               >
                 <DealRoomSection 
-                  userId={userRole === 'INVESTOR' ? 'demo_investor_id' : 'founder_1'} 
-                  userRole={userRole} 
+                  userId={user?.uid || ''} 
+                  userRole={userRole as 'INVESTOR' | 'FOUNDER'} 
                 />
               </motion.div>
             )}
@@ -446,9 +451,23 @@ export default function App() {
                 />
               </motion.div>
             )}
-          </AnimatePresence>
-        </div>
-      </main>
+          </>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  </main>
+
+      {/* Auth State Fallback */}
+      <AnimatePresence>
+        {!userProfile && authLoading && (
+          <div className="fixed inset-0 z-[120] bg-white flex items-center justify-center">
+            <div className="flex flex-col items-center gap-4">
+               <div className="w-12 h-12 border-4 border-brand-primary border-t-transparent rounded-full animate-spin" />
+               <p className="text-[10px] font-black uppercase text-brand-text-muted tracking-widest">Verifying Identity</p>
+            </div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Pitch Form Modal Overlay */}
       <AnimatePresence>
@@ -477,7 +496,7 @@ export default function App() {
           <StartupProfile 
             startup={startups.find(s => s.id === selectedStartupId)!}
             onClose={() => setSelectedStartupId(null)}
-            isOwner={startups.find(s => s.id === selectedStartupId)?.founderId === 'founder_1'}
+            isOwner={startups.find(s => s.id === selectedStartupId)?.founderId === user?.uid}
           />
         )}
       </AnimatePresence>

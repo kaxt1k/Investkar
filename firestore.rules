@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+
+    // --- Users ---
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId) && (
+        incoming().keys().hasAll(['uid', 'email', 'role']) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role in ['INVESTOR', 'FOUNDER']
+      );
+    }
+
+    // --- Startups ---
+    match /startups/{startupId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && (
+        incoming().founderId == request.auth.uid &&
+        incoming().companyName is string &&
+        incoming().industry is string
+      );
+      allow update: if (
+        isSignedIn() && (
+          // Founder can update their own startup
+          (existing().founderId == request.auth.uid && incoming().founderId == existing().founderId) ||
+          // Investors can increment view counts (simplified for demo)
+          (incoming().diff(existing()).affectedKeys().hasOnly(['viewCount', 'shortlistCount', 'upvotes']))
+        )
+      );
+    }
+
+    // --- Deal Rooms ---
+    match /dealRooms/{dealRoomId} {
+      function isMember() {
+        return isSignedIn() && (existing().investorId == request.auth.uid || existing().founderId == request.auth.uid);
+      }
+
+      allow read: if isMember();
+      allow create: if isSignedIn() && (
+        incoming().investorId == request.auth.uid || incoming().founderId == request.auth.uid
+      );
+      allow update: if isMember() && (
+         incoming().investorId == existing().investorId &&
+         incoming().founderId == existing().founderId &&
+         incoming().startupId == existing().startupId
+      );
+
+      // --- Messages Sub-collection ---
+      match /messages/{messageId} {
+        allow read: if isMember();
+        allow create: if isMember() && incoming().senderId == request.auth.uid;
+      }
+    }
+  }
+}

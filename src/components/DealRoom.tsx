@@ -35,7 +35,7 @@ export const DealRoomSection: React.FC<DealRoomProps> = ({ userId, userRole }) =
 
   useEffect(() => {
     if (activeRoom) {
-      setMessages(activeRoom.messages);
+      setMessages(activeRoom.messages || []);
       socketRef.current?.emit('join-room', activeRoom.id);
     }
   }, [activeRoom]);
@@ -112,7 +112,7 @@ export const DealRoomSection: React.FC<DealRoomProps> = ({ userId, userRole }) =
                     </span>
                   </div>
                   <p className="text-xs text-brand-text-muted line-clamp-1 mb-2">
-                    {room.messages[room.messages.length - 1]?.text || "Start a conversation..."}
+                    {(room.messages || [])[(room.messages || []).length - 1]?.text || "Start a conversation..."}
                   </p>
                   <div className="flex items-center gap-2 text-[10px] text-brand-text-muted font-medium">
                     <Clock className="w-3 h-3" />

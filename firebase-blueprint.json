@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data including preferences and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["INVESTOR", "FOUNDER"] },
+        "photoURL": { "type": "string" },
+        "savedStartups": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Startup": {
+      "title": "Startup",
+      "description": "A startup pitch with metrics and media.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "founderId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "pitch": { "type": "string" },
+        "industry": { "type": "string" },
+        "fundingStage": { "type": "string" },
+        "valuation": { "type": "number" },
+        "ask": { "type": "number" },
+        "financials": { "type": "string" },
+        "mediaGallery": { "type": "array" },
+        "viewCount": { "type": "number" },
+        "shortlistCount": { "type": "number" },
+        "upvotes": { "type": "number" },
+        "videoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["founderId", "companyName", "industry"]
+    },
+    "DealRoom": {
+      "title": "Deal Room",
+      "description": "A secure space for startup-investor negotiations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "startupId": { "type": "string" },
+        "investorId": { "type": "string" },
+        "founderId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "CLOSED", "DUE_DILIGENCE"] },
+        "documents": { "type": "array" },
+        "dueDiligence": { "type": "array" },
+        "totalCommittedCapital": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["startupId", "investorId", "founderId"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A chat message within a deal room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "dealRoomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dealRoomId", "senderId", "text"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profile documents."
+    },
+    "/startups/{startupId}": {
+      "schema": "Startup",
+      "description": "Startup pitch listings."
+    },
+    "/dealRooms/{dealRoomId}": {
+      "schema": "DealRoom",
+      "description": "Negotiation spaces."
+    },
+    "/dealRooms/{dealRoomId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages within a deal room."
+    }
+  }
+}

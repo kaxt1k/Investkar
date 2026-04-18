@@ -5,6 +5,7 @@ import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Rocket, DollarSign, BarChart3, ChevronRight, ChevronLeft, Check, Image as ImageIcon, Play, X, Calculator } from 'lucide-react';
 import { ValuationCalculator } from './ValuationCalculator';
+import { useAuth } from '../contexts/AuthContext';
 import { cn } from '../lib/utils';
 
 const formSchema = z.object({
@@ -30,6 +31,7 @@ interface PitchFormProps {
 }
 
 export const PitchForm: React.FC<PitchFormProps> = ({ onSuccess, onCancel }) => {
+  const { user } = useAuth();
   const [step, setStep] = useState(1);
   const [mediaItems, setMediaItems] = useState<{type: 'IMAGE' | 'VIDEO', url: string, title: string}[]>([]);
   const [showValCalc, setShowValCalc] = useState(false);
@@ -71,7 +73,7 @@ export const PitchForm: React.FC<PitchFormProps> = ({ onSuccess, onCancel }) => 
         body: JSON.stringify({
           ...data,
           mediaGallery: mediaItems,
-          founderId: 'founder_1', // Simulated
+          founderId: user?.uid || 'anonymous',
         }),
       });
 
