@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #f9fafb;
+  --color-brand-sidebar: #ffffff;
+  --color-brand-primary: #059669;
+  --color-brand-text-main: #111827;
+  --color-brand-text-muted: #6b7280;
+  --color-brand-border: #e5e7eb;
+  
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+}
+
+body {
+  @apply bg-brand-bg text-brand-text-main min-h-screen font-sans antialiased;
+}
+
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer;
+}
+
+.nav-item-active {
+  @apply bg-emerald-50 text-brand-primary shadow-sm;
+}
+
+.nav-item-inactive {
+  @apply text-brand-text-muted hover:bg-gray-50;
+}
+
+.clean-card {
+  @apply bg-white border border-brand-border rounded-[20px] transition-shadow hover:shadow-md;
+}
+
+.btn-primary {
+  @apply px-4 py-2 bg-brand-primary text-white rounded-xl font-medium transition-all hover:bg-emerald-700 disabled:opacity-50 shadow-sm;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-white text-brand-text-main border border-brand-border rounded-xl font-medium transition-all hover:bg-gray-50 disabled:opacity-50;
+}
+
+.filter-pill {
+  @apply px-4 py-1.5 border border-brand-border rounded-full text-xs font-medium bg-white text-brand-text-muted cursor-pointer transition-all;
+}
+
+.filter-pill-active {
+  @apply border-brand-primary text-brand-primary bg-emerald-50;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
