@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronUp, ChevronDown, Play, Pause, DollarSign, MessageSquare, TrendingUp, Info } from 'lucide-react';
+import { ChevronUp, ChevronDown, Play, MessageSquare, Info } from 'lucide-react';
 import { Startup } from '../types';
 import { formatCurrency, cn } from '../lib/utils';
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LogIn, UserCircle, Briefcase, Star, ArrowRight } from 'lucide-react';
+import { LogIn, UserCircle, Briefcase, IndianRupee, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { UserRole } from '../types';
 import { cn } from '../lib/utils';
@@ -41,7 +41,7 @@ export const AuthModal: React.FC = () => {
         <div className="p-12 text-center">
           <div className="logo flex items-center justify-center gap-3 mb-8">
             <div className="bg-brand-primary p-3 rounded-2xl shadow-lg shadow-emerald-500/20">
-               <Star className="text-white w-7 h-7 fill-current" />
+               <IndianRupee className="text-white w-7 h-7" />
             </div>
             <span className="text-4xl font-black tracking-tighter text-brand-text-main">
               InvestKaro

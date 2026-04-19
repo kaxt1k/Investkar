@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, DollarSign, BarChart3, ChevronRight, ChevronLeft, Check, Image as ImageIcon, Play, X, Calculator } from 'lucide-react';
+import { Rocket, IndianRupee, BarChart3, ChevronRight, ChevronLeft, Check, Image as ImageIcon, Play, X, Calculator } from 'lucide-react';
 import { ValuationCalculator } from './ValuationCalculator';
 import { useAuth } from '../contexts/AuthContext';
 import { cn } from '../lib/utils';
@@ -173,7 +173,7 @@ export const PitchForm: React.FC<PitchFormProps> = ({ onSuccess, onCancel }) => 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <div className="flex justify-between items-center mb-2">
-                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-text-muted">Valuation ($)</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-text-muted">Valuation (₹)</label>
                     <button 
                       type="button" 
                       onClick={() => setShowValCalc(true)}
@@ -189,7 +189,7 @@ export const PitchForm: React.FC<PitchFormProps> = ({ onSuccess, onCancel }) => 
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-text-muted mb-1">Target Ask ($)</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-text-muted mb-1">Target Ask (₹)</label>
                   <input 
                     type="number"
                     {...register('ask', { valueAsNumber: true })}
@@ -214,7 +214,7 @@ export const PitchForm: React.FC<PitchFormProps> = ({ onSuccess, onCancel }) => 
                   {...register('financials')}
                   rows={4}
                   className="w-full bg-gray-50 border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500/10 focus:border-brand-primary text-sm"
-                  placeholder="e.g. ARR: $1.2M, MRR Growth: 20%, EBITDA positive..."
+                  placeholder="e.g. ARR: ₹10 Cr, MRR Growth: 20%, EBITDA positive..."
                 />
                 {errors.financials && <p className="text-red-500 text-[10px] mt-1 font-medium">{errors.financials.message}</p>}
               </div>

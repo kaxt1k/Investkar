@@ -312,7 +312,7 @@ export const DealRoomSection: React.FC<DealRoomProps> = ({ userId, userRole }) =
                    </h3>
                    <div className="p-5 rounded-2xl bg-brand-primary/5 border border-brand-primary/10 text-center">
                       <p className="text-[10px] font-bold text-brand-primary uppercase mb-1">Total Pool Commitment</p>
-                      <p className="text-2xl font-black text-brand-text-main mb-2 tracking-tighter">$1.24M</p>
+                      <p className="text-2xl font-black text-brand-text-main mb-2 tracking-tighter">₹1.24 Cr</p>
                       <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-4">
                          <div className="h-full bg-brand-primary w-[65%]" />
                       </div>

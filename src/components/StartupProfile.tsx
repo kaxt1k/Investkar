@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Play, Image as ImageIcon, Briefcase, TrendingUp, DollarSign, Calendar, MapPin, ExternalLink, Info } from 'lucide-react';
+import { X, Play, Image as ImageIcon, Briefcase, TrendingUp, IndianRupee, Calendar, MapPin, ExternalLink, Info } from 'lucide-react';
 import { Startup, StartupMedia } from '../types';
 import { formatCurrency, cn } from '../lib/utils';
 
@@ -133,7 +133,7 @@ export const StartupProfile: React.FC<StartupProfileProps> = ({ startup, onClose
           <div className="grid grid-cols-2 gap-6 mb-12">
             <div className="p-4 rounded-2xl bg-gray-50 border border-brand-border">
               <p className="text-[10px] font-bold text-brand-text-muted uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
-                <DollarSign className="w-3 h-3" /> Funding Ask
+                <IndianRupee className="w-3 h-3" /> Funding Ask
               </p>
               <p className="text-2xl font-bold text-brand-text-main">{formatCurrency(startup.ask)}</p>
             </div>

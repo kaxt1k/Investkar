@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calculator, X, TrendingUp, Info, ArrowRight, DollarSign, Percent } from 'lucide-react';
+import { Calculator, X, TrendingUp, Info, ArrowRight, IndianRupee, Percent } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 interface ValuationCalculatorProps {
@@ -53,7 +53,7 @@ export const ValuationCalculator: React.FC<ValuationCalculatorProps> = ({ onClos
                 <label className="block text-xs font-bold text-brand-text-muted uppercase tracking-widest mb-3">Annual Revenue (ARR)</label>
                 <div className="relative">
                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                      <DollarSign className="w-4 h-4 text-brand-text-muted" />
+                      <IndianRupee className="w-4 h-4 text-brand-text-muted" />
                    </div>
                    <input 
                     type="number"
@@ -98,7 +98,7 @@ export const ValuationCalculator: React.FC<ValuationCalculatorProps> = ({ onClos
                <TrendingUp className="w-12 h-12 text-brand-primary mb-4 opacity-20" />
                <p className="text-[10px] font-black text-brand-primary uppercase tracking-[0.2em] mb-2">Estimated Post-Money Valuation</p>
                <h3 className="text-4xl font-black text-brand-text-main mb-6 tracking-tighter">
-                 ${(valuation / 1000000).toFixed(1)}M
+                 ₹{(valuation / 10000000).toFixed(1)} Cr
                </h3>
                
                <div className="w-full space-y-3 pt-6 border-t border-brand-primary/10">

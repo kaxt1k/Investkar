@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { TrendingUp, DollarSign, BarChart3, Rocket, MessageSquare, User, Bookmark, Eye, ThumbsUp, Users } from 'lucide-react';
+import { TrendingUp, IndianRupee, BarChart3, Rocket, MessageSquare, User, Bookmark, Eye, ThumbsUp, Users } from 'lucide-react';
 import { Startup } from '../types';
 import { useAuth } from '../contexts/AuthContext';
 import { formatCurrency, cn } from '../lib/utils';

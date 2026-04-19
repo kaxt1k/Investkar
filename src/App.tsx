@@ -8,9 +8,8 @@ import {
   Briefcase,
   Settings,
   Bell,
-  Star,
+  IndianRupee,
   Bookmark,
-  DollarSign,
   Shield,
   PlusCircle,
   LogIn
@@ -29,7 +28,7 @@ import { InvestorPulse } from './components/InvestorPulse';
 import { cn } from './lib/utils';
 
 export default function App() {
-  const { user, userProfile, signOut, loading: authLoading } = useAuth();
+  const { user, userProfile, signOut, updateRole, loading: authLoading } = useAuth();
   const [startups, setStartups] = useState<Startup[]>([]);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
@@ -113,12 +112,43 @@ export default function App() {
       <aside className="w-[260px] bg-brand-sidebar border-right border-brand-border p-8 flex flex-col shrink-0">
         <div className="logo flex items-center gap-2 mb-10">
           <div className="bg-brand-primary p-2 rounded-lg">
-             <Star className="text-white w-5 h-5 fill-current" />
+             <IndianRupee className="text-white w-5 h-5" />
           </div>
           <span className="text-xl font-bold tracking-tight text-brand-text-main">
             InvestKaro
           </span>
         </div>
+
+        {/* Global Role Switcher */}
+        {userProfile && (
+          <div className="mb-8 p-3 bg-white/50 backdrop-blur-sm rounded-2xl border border-brand-border shadow-sm">
+            <p className="text-[10px] uppercase font-black tracking-widest text-brand-text-muted mb-2 px-1">Active Persona</p>
+            <div className="grid grid-cols-2 gap-1 bg-gray-100/50 p-1 rounded-xl border border-brand-border/10">
+               <button 
+                  onClick={() => updateRole('INVESTOR')}
+                  className={cn(
+                    "text-[10px] font-bold py-2 rounded-lg transition-all", 
+                    userRole === 'INVESTOR' 
+                      ? "bg-brand-primary text-white shadow-lg shadow-emerald-500/20" 
+                      : "text-brand-text-muted hover:text-brand-text-main"
+                  )}
+               >
+                 INVESTOR
+               </button>
+               <button 
+                  onClick={() => updateRole('FOUNDER')}
+                  className={cn(
+                    "text-[10px] font-bold py-2 rounded-lg transition-all", 
+                    userRole === 'FOUNDER' 
+                      ? "bg-brand-primary text-white shadow-lg shadow-emerald-500/20" 
+                      : "text-brand-text-muted hover:text-brand-text-main"
+                  )}
+               >
+                 FOUNDER
+               </button>
+            </div>
+          </div>
+        )}
 
         <nav className="flex-grow space-y-2">
           {userRole === 'INVESTOR' ? (
@@ -286,7 +316,7 @@ export default function App() {
                      
                      <div className="p-6 bg-brand-primary rounded-[24px] text-white shadow-xl shadow-emerald-700/20 relative overflow-hidden group">
                         <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:scale-110 transition-transform">
-                           <Star className="w-20 h-20 fill-current" />
+                           <IndianRupee className="w-20 h-20" />
                         </div>
                         <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-emerald-200">Featured Venture</p>
                         <h4 className="text-xl font-bold mb-2">{startups.find(s => s.id === ventureOfTheMonthId)?.companyName}</h4>
@@ -336,9 +366,9 @@ export default function App() {
                   <div className="clean-card p-6">
                     <div className="flex justify-between items-start mb-2">
                        <p className="text-brand-text-muted text-[10px] font-bold uppercase tracking-wider">Committed Capital</p>
-                       <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
+                       <IndianRupee className="w-3.5 h-3.5 text-emerald-500" />
                     </div>
-                    <p className="text-3xl font-bold tracking-tight text-brand-text-main">$1.24M</p>
+                    <p className="text-3xl font-bold tracking-tight text-brand-text-main">₹1.24 Cr</p>
                   </div>
                   <div className="clean-card p-6">
                     <div className="flex justify-between items-start mb-2">

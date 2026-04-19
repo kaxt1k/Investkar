@@ -71,15 +71,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const updateRole = async (role: UserRole) => {
     if (!user) return;
-    const profile = {
+    const profileUpdate = {
       uid: user.uid,
       email: user.email,
       displayName: user.displayName,
       role,
-      createdAt: new Date().toISOString()
+      updatedAt: new Date().toISOString()
     };
-    await setDoc(doc(db, 'users', user.uid), profile);
-    setUserProfile(profile);
+    
+    // Merge with existing profile if it exists
+    const finalProfile = userProfile 
+      ? { ...userProfile, ...profileUpdate }
+      : { ...profileUpdate, createdAt: new Date().toISOString() };
+
+    await setDoc(doc(db, 'users', user.uid), finalProfile, { merge: true });
+    setUserProfile(finalProfile);
   };
 
   return (
